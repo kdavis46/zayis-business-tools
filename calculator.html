@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zayis | Automation savings calculator</title>
+<style>
+*{box-sizing:border-box}body{background:#edf3f1;color:#132e32;font:17px/1.5 system-ui;margin:0}main{max-width:800px;margin:5vh auto;padding:24px}header{font-weight:800;letter-spacing:.18em;color:#11695e}h1{font-size:clamp(30px,5vw,44px);letter-spacing:-.04em;line-height:1.1}form,section{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:28px;background:white;border-radius:16px}label{font-weight:600}input{display:block;width:100%;font:inherit;padding:10px;margin-top:6px;border:1px solid #759694;border-radius:6px}section{margin:18px 0;background:#103c40;color:#ecfaf7}strong{display:block;color:#8cf0cd;font-size:32px}small{display:block}button{font:inherit;background:white;color:#145c57;border:1px solid;padding:8px 15px;border-radius:8px;cursor:pointer}@media(max-width:530px){form,section{grid-template-columns:1fr;gap:12px;padding:18px}}
+</style>
+<main><header>ZAYIS</header><h1>Automation savings calculator</h1>
+<p>Estimate how much staff time a recurring task could free up each month.</p>
+<form id="inputs"><label>Minutes per task<input type="number" required min="0" step="any" value="12"></label>
+<label>Tasks per month<input type="number" required min="0" value="100"></label>
+<label>Time saved (%)<input type="number" required min="0" max="100" step="any" value="50"></label>
+<label>Hourly cost (USD)<input type="number" required min="0" step="any" value="25"></label>
+<button type="reset">Reset example</button></form>
+<section aria-live="polite"><div>Hours freed per month<strong id="hours"></strong></div><div>Monthly capacity value<strong id="value"></strong></div></section>
+<small id="note"></small></main>
+<script>
+function estimate(minutes,runs,percent,rate){
+ const hours=minutes*runs/60*percent/100;
+ return [hours,hours*rate];
+}
+const form=document.querySelector('form');
+function update(){
+ const fields=Array.from(form.querySelectorAll('input'));
+ const [hours,value]=estimate(...fields.map(f=>f.valueAsNumber));
+ const ok=fields.every(f=>f.validity.valid)&&Number.isFinite(value)&&Number.isFinite(hours);
+ document.querySelector('#hours').textContent=ok?hours.toLocaleString('en-US',{maximumFractionDigits:2}):'—';
+ document.querySelector('#value').textContent=ok?value.toLocaleString('en-US',{style:'currency',currency:'USD'}):'—';
+ document.querySelector('#note').textContent=ok?'Capacity value reflects staff time before software and maintenance costs. Cash savings depend on actual changes in spending.':'Check the highlighted fields. Use nonnegative numbers, whole tasks and a percentage from 0 to 100.';
+}
+form.oninput=update;form.onreset=()=>setTimeout(update,0);form.onsubmit=e=>e.preventDefault();update();
+</script></html>
