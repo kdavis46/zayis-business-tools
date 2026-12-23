@@ -1,10 +1,18 @@
-# Zayis | Business tools and digital merchandising
+# Automation savings calculator
 
 [Download the standalone calculator](calculator.html) using the **Download raw file** button and open the saved HTML in a browser. This portfolio edition runs offline. [Inspect the source](calculator.html).
 
-## Workflow assessment and savings calculator
+## Example output
 
-The tools help a visitor choose a recurring task, estimate how much effort it takes and decide whether automation deserves a trial. The interactive dashboard and planner use HTML, CSS and JavaScript.
+| Monthly task volume | Time per task | Time saved | Hourly cost |
+| ---: | ---: | ---: | ---: |
+| 100 | 12 minutes | 50% | $25 |
+
+**10 hours freed per month** · **$250 in estimated capacity**
+
+## How the estimate works
+
+The standalone HTML file uses JavaScript to calculate hours freed and multiply them by the hourly cost. The dashboard and planner described below are separate Zayis tools.
 
 **Worked example** — A task takes 12 minutes per run and happens 100 times a month. That is 20 hours. If automation saves half the effort, 10 hours become available. At an illustrative $25 per hour, that represents $250 in capacity before software and maintenance costs. It only becomes cash savings if actual spending falls.
 
